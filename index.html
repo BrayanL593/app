@@ -1,69 +1,612 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061d3a">
-<title>NetQuest VR/AR | Aprende redes</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050d1a">
+  <meta name="description" content="NetQuest V2: plataforma educativa de redes con imágenes reales, videos por tema, audio inmediato, realidad aumentada y realidad virtual en PC y móvil.">
+  <title>NetQuest V2 · Redes, RA, RV y gamificación</title>
+  <link rel="stylesheet" href="css/styles.css?v=2.6">
+  <link rel="stylesheet" href="css/extra.css?v=2.6">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#" data-page="home"><span class="logo">⌘</span><span>NetQuest<small>VR/AR</small></span></a>
-  <p class="tagline">Aprende, explora, domina las redes</p>
-  <div class="top-note"><strong>Prototipo interactivo multimedia</strong><small>Realidad Aumentada · Realidad Virtual · Gamificación</small></div>
-  <button class="hamburger" id="hamburger" aria-label="Abrir menú">☰</button>
-</header>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="side-label">PLATAFORMA DE APRENDIZAJE</div>
-  <button class="nav active" data-page="home">⌂ <span>Inicio</span></button>
-  <button class="nav" data-page="lessons">▤ <span>Lecciones</span></button>
-  <button class="nav" data-page="quiz">✓ <span>Quiz de redes</span></button>
-  <button class="nav" data-page="ar">◎ <span>Realidad aumentada</span></button>
-  <button class="nav" data-page="vr">▣ <span>Realidad virtual</span></button>
-  <button class="nav" data-page="profile">♙ <span>Mi perfil</span></button>
-  <div class="side-bottom"><span class="status-dot"></span> Progreso guardado en este dispositivo</div>
-</aside>
-<main id="main">
-<section class="page active" id="page-home">
-  <div class="hero">
-    <div class="hero-copy"><span class="eyebrow">APRENDE HACIENDO</span><h1>Las redes cobran vida<br><em>con NetQuest VR/AR</em></h1><p>Explora conceptos de redes, identifica dispositivos y practica en un centro de datos virtual con retos interactivos.</p><button class="btn primary" data-page="lessons">Comenzar aprendizaje <span>→</span></button></div>
-    <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">⌘<small>NETWORK</small></div><div class="node node-a">Router</div><div class="node node-b">Switch</div><div class="node node-c">Servidor</div><div class="node node-d">Firewall</div></div>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="app-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="grid-glow"></span></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-page="home" aria-label="NetQuest V2, ir al inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="img"><path d="M8 32V12l14 10 14-10v20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12" r="3" fill="currentColor"/><circle cx="36" cy="12" r="3" fill="currentColor"/><circle cx="22" cy="22" r="2.4" fill="currentColor"/><circle cx="8" cy="32" r="3" fill="currentColor"/><circle cx="36" cy="32" r="3" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-copy"><strong>NetQuest</strong><small>VR · AR · NETWORKING</small></span>
+      <span class="version-tag">V2</span>
+    </button>
+
+    <nav class="topnav" aria-label="Navegación principal">
+      <button class="tn active" type="button" data-page="home">Inicio</button>
+      <button class="tn" type="button" data-page="lessons">Lecciones</button>
+      <button class="tn" type="button" data-page="quiz">Quiz</button>
+      <button class="tn" type="button" data-page="ar">Laboratorio RA</button>
+      <button class="tn" type="button" data-page="vr">Museo Virtual</button>
+      <button class="tn" type="button" data-page="game">Gamificación</button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="status-chip streak" title="Racha de días">🔥 <b data-bind="streak">0</b></span>
+      <span class="status-chip xp" title="Experiencia acumulada">✦ <b data-bind="xp">0</b><small>XP</small></span>
+      <button class="auth-chip" id="authBtn" type="button" aria-label="Iniciar sesión">
+        <span class="auth-avatar" id="authAvatar" aria-hidden="true">?</span>
+        <span class="auth-chip-name" id="authChipName">Iniciar sesión</span>
+        <i class="auth-dot" id="authDot" aria-hidden="true"></i>
+      </button>
+      <button class="icon-btn" id="audioToggle" type="button" aria-label="Silenciar sonidos" aria-pressed="true">🔊</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema">☀️</button>
+      <button class="icon-btn menu-btn" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-profile">
+        <div class="avatar" data-bind="avatarInitial" aria-hidden="true">N</div>
+        <div class="side-profile-copy">
+          <strong data-bind="name">Estudiante NetQuest</strong>
+          <span>Nivel <b data-bind="level">1</b> · <em data-bind="levelName">Explorador</em></span>
+        </div>
+      </div>
+      <div class="side-progress">
+        <div class="bar"><i id="xpProgress"></i></div>
+        <small data-bind="toNext">0 XP para subir</small>
+      </div>
+
+      <div class="side-label">APRENDIZAJE</div>
+      <nav class="side-nav" aria-label="Secciones de la plataforma">
+        <button class="nav active" type="button" data-page="home"><span class="nav-ico">⌂</span><span>Inicio</span></button>
+        <button class="nav" type="button" data-page="lessons"><span class="nav-ico">▤</span><span>Lecciones y video</span></button>
+        <button class="nav" type="button" data-page="quiz"><span class="nav-ico">✓</span><span>Quiz de redes</span></button>
+        <button class="nav" type="button" data-page="ar"><span class="nav-ico">◈</span><span>Laboratorio RA</span><span class="nav-pill">AR</span></button>
+        <button class="nav" type="button" data-page="vr"><span class="nav-ico">◎</span><span>Museo Virtual FIE</span><span class="nav-pill">VR</span></button>
+        <button class="nav" type="button" data-page="game"><span class="nav-ico">★</span><span>Zona gamificada</span></button>
+        <button class="nav" type="button" data-page="profile"><span class="nav-ico">◉</span><span>Mi perfil</span></button>
+      </nav>
+
+      <div class="side-tip">
+        <span class="live-dot"></span>
+        <div><b>Progreso local</b><small>Se guarda en este dispositivo. Migra tus puntos de la V1 automáticamente.</small></div>
+      </div>
+
+      <div class="side-bottom">
+        <button class="side-help" id="helpBtn" type="button"><span>?</span> Guía rápida: museo, cámara y audio</button>
+        <small>NetQuest V2 · Assets reales · 2026</small>
+      </div>
+    </aside>
+
+    <main id="main">
+      <!-- ============================ INICIO ============================ -->
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> V2 · APRENDIZAJE INMERSIVO</span>
+            <h1>Domina las redes.<br><em>Juega. Explora. Repara.</em></h1>
+            <p class="hero-lead">Cuatro módulos con fotografías reales, videos explicativos, un laboratorio de realidad aumentada dentro de un laboratorio real y el Museo Virtual de la FIE ESPOCH con guía y laboratorio Cisco. Todo funciona en PC y celular.</p>
+            <div class="hero-cta">
+              <button class="btn primary" type="button" data-page="lessons">Comenzar la ruta <span>→</span></button>
+              <button class="btn ghost" type="button" data-page="vr">Entrar al museo virtual <span>◎</span></button>
+            </div>
+            <div class="hero-mini-stats">
+              <div><strong>4</strong><span>módulos</span></div>
+              <div><strong>10</strong><span>preguntas</span></div>
+              <div><strong>9</strong><span>equipos reales</span></div>
+              <div><strong>PC + 📱</strong><span>RA / RV</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <figure class="hero-photo img-wrap">
+              <img src="assets/img/hero-datacenter.jpg" alt="Sala de servidores real con pasillo técnico y gabinetes" data-file="hero-datacenter.jpg" fetchpriority="high">
+              <figcaption>
+                <span class="live-badge"><i class="live-dot"></i> ASSET REAL · DATA CENTER</span>
+                <b>Tu aula se convierte en un centro de datos.</b>
+                <small id="heroCredit">Fotografía de Wikimedia Commons</small>
+              </figcaption>
+            </figure>
+            <span class="float-tag tag-router">Router · Capa 3</span>
+            <span class="float-tag tag-switch">Switch · Capa 2</span>
+            <span class="float-tag tag-server">Server · Servicios</span>
+            <span class="float-tag tag-firewall">Firewall · Seguridad</span>
+            <div class="hero-orbit" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="home-strip">
+          <div class="resume-card" id="homeResume"></div>
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-page="ar">
+              <span class="quick-ico">◈</span>
+              <span><b>Laboratorio RA</b><small>Simulador 3D en laboratorio + cámara</small></span>
+            </button>
+            <button class="quick-card" type="button" data-page="vr">
+              <span class="quick-ico">◎</span>
+              <span><b>Museo Virtual FIE</b><small>Guía Mateo + laboratorio Cisco</small></span>
+            </button>
+            <button class="quick-card" type="button" data-page="game">
+              <span class="quick-ico">★</span>
+              <span><b>Misiones diarias</b><small>XP, niveles e insignias</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div><span class="eyebrow">TU PLATAFORMA</span><h2>Explora cada experiencia</h2></div>
+          <span class="muted">Fotografías reales · video por tema · audio instantáneo</span>
+        </div>
+
+        <div class="feature-grid">
+          <button class="feature" type="button" data-page="lessons">
+            <span class="feature-photo img-wrap"><img src="assets/img/switch.jpg" alt="Switch con cables UTP conectados" data-file="switch.jpg" loading="lazy"><span class="feature-icon blue">▤</span><span class="feature-tag">4 videos</span></span>
+            <span class="feature-body"><strong>Lecciones multimedia</strong><p>OSI, subnetting, hardware y troubleshooting con video, voz y galería real.</p><span class="feature-link">Abrir módulos <i>→</i></span></span>
+          </button>
+          <button class="feature" type="button" data-page="ar">
+            <span class="feature-photo img-wrap"><img src="assets/img/router.jpg" alt="Router Cisco real sobre una mesa de laboratorio" data-file="router.jpg" loading="lazy"><span class="feature-icon green">◈</span><span class="feature-tag">Laboratorio 3D + cámara</span></span>
+            <span class="feature-body"><strong>Realidad aumentada</strong><p>Simulador 3D dentro de un laboratorio: toca cada equipo y componente para ver su nombre y función. También funciona con la cámara del celular.</p><span class="feature-link">Abrir laboratorio <i>→</i></span></span>
+          </button>
+          <button class="feature" type="button" data-page="vr">
+            <span class="feature-photo img-wrap"><img src="assets/img/museo-fachada.jpg" alt="Fachada real del edificio de la FIE ESPOCH" data-file="museo-fachada.jpg" loading="lazy"><span class="feature-icon purple">◎</span><span class="feature-tag">Museo + Cisco Lab</span></span>
+            <span class="feature-body"><strong>Museo Virtual FIE</strong><p>Entra al edificio real con Mateo, visita el laboratorio Cisco con fotografías reales de los equipos y sigue el paquete por la red.</p><span class="feature-link">Entrar al museo <i>→</i></span></span>
+          </button>
+          <button class="feature" type="button" data-page="profile">
+            <span class="feature-photo img-wrap"><img src="assets/img/server.jpg" alt="Gabinete de servidores con luces" data-file="server.jpg" loading="lazy"><span class="feature-icon orange">♙</span><span class="feature-tag">Progreso</span></span>
+            <span class="feature-body"><strong>Perfil y logros</strong><p>Consulta XP, nivel, racha, insignias y el avance de cada módulo.</p><span class="feature-link">Ver mi perfil <i>→</i></span></span>
+          </button>
+        </div>
+
+        <div class="section-head compact">
+          <div><span class="eyebrow">RUTA DE APRENDIZAJE</span><h2>Cuatro módulos, una red completa</h2></div>
+          <span class="muted" id="homeProgressLabel">0 de 4 completados</span>
+        </div>
+        <div class="module-track" id="homeModules"></div>
+
+        <section class="credits-card" id="creditos">
+          <div class="credits-head">
+            <span class="eyebrow">TRANSPARENCIA</span>
+            <h2>Créditos de las imágenes reales</h2>
+            <p>Diez fotografías de Wikimedia Commons se usan con licencias libres. La atribución se lee desde <code>assets/creditos_imagenes.json</code> y también aparece en tarjetas, quiz y escenas.</p>
+          </div>
+          <ul class="credits-list" id="creditsList"></ul>
+        </section>
+      </section>
+
+      <!-- ============================ LECCIONES ============================ -->
+      <section class="page" id="page-lessons">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">MÓDULO MULTIMEDIA</span>
+            <h1>Lecciones, video y práctica</h1>
+            <p>Elige un tema. Mira el video explicativo, escucha la narración y revisa las fichas con imágenes reales. Si el MP4 aún no está en <code>assets/video/</code>, se activa un explicador interactivo y puedes cargar tu propio archivo.</p>
+          </div>
+          <div class="heading-stat">
+            <strong data-bind="lessonsDone">0/4</strong>
+            <span>módulos completados</span>
+          </div>
+        </div>
+
+        <div class="lesson-workspace">
+          <aside class="lesson-list-panel">
+            <div class="panel-title"><span>Ruta de módulos</span><small id="lessonListMeta">4 temas</small></div>
+            <div class="lesson-list" id="lessonList"></div>
+            <div class="lesson-tip">
+              <b>💡 Audio sin espera</b>
+              <span>Cada clic reproduce sonido al instante. La guía de voz se activa en el reproductor.</span>
+            </div>
+          </aside>
+
+          <article class="lesson-view" id="lessonView">
+            <div class="skeleton-block">Cargando lección…</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================ QUIZ ============================ -->
+      <section class="page" id="page-quiz">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">EVALUACIÓN ADAPTATIVA</span>
+            <h1>Quiz de redes</h1>
+            <p>10 preguntas con respuesta instantánea, audio de acierto/error y explicación técnica. Cada acierto suma puntos y desbloquea insignias.</p>
+          </div>
+          <div class="heading-stat"><strong data-bind="quizBest">—</strong><span>mejor puntuación</span></div>
+        </div>
+        <div id="quizRoot"></div>
+      </section>
+
+      <!-- ============================ AR ============================ -->
+      <section class="page" id="page-ar">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">MÓDULO INMERSIVO · RA</span>
+            <h1>Laboratorio de realidad aumentada</h1>
+            <p>Laboratorio de redes dentro de un laboratorio real. El simulador 3D abre por defecto: toca un equipo para ver su <strong>nombre y función</strong>, y sus componentes numerados para identificar cada parte. También puedes activar la cámara del celular, mover el holograma con el dedo y anclarlo al espacio real.</p>
+          </div>
+          <div class="heading-stat"><strong>9</strong><span>fichas técnicas reales</span></div>
+        </div>
+
+        <div class="ar-workspace">
+          <aside class="ar-side">
+            <div class="panel">
+              <div class="panel-title"><span>Equipos de red</span><small id="arDeviceCount">0/9 inspeccionados</small></div>
+              <div class="device-list" id="arDeviceList"></div>
+            </div>
+            <div class="panel inspector" id="arInspector"></div>
+            <div class="panel ar-parts" id="arPartsPanel"></div>
+          </aside>
+
+          <div class="ar-main">
+            <div class="segmented" role="tablist" aria-label="Modo del laboratorio">
+              <button class="seg-btn" type="button" data-ar-mode="camera" role="tab" aria-selected="false">📷 Cámara AR</button>
+              <button class="seg-btn active" type="button" data-ar-mode="sim" role="tab" aria-selected="true">🧊 Simulador 3D</button>
+              <span class="segmented-note" id="arModeNote">Simulador 3D en el laboratorio · funciona en cualquier PC</span>
+            </div>
+
+            <div class="ar-panel hidden" id="arCameraPanel">
+              <div class="ar-stage" id="cameraStage">
+                <video id="cameraVideo" autoplay muted playsinline aria-label="Vista de la cámara"></video>
+                <div class="ar-fallback-bg lab-preview" id="arFallback" aria-hidden="true">
+                  <div class="ar-lab-ceiling"><i></i><i></i><i></i></div>
+                  <div class="ar-lab-wall"><span class="ar-lab-board">RED DEL LABORATORIO</span><span class="ar-lab-poster">CISCO LAB · FIE</span></div>
+                  <div class="ar-lab-rack"><i></i><i></i><i></i><i></i></div>
+                  <div class="ar-lab-floor"></div>
+                  <div class="ar-lab-bench"><span></span></div>
+                </div>
+                <div class="camera-shade" aria-hidden="true"></div>
+                <div class="ar-overlay" id="arOverlay">
+                  <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+                  <div class="ar-hologram" id="arHologram" role="group" aria-label="Equipo en realidad aumentada">
+                    <span class="holo-base" aria-hidden="true"></span>
+                    <img id="arHolImg" src="assets/img/switch.jpg" alt="Equipo de red en realidad aumentada">
+                    <div class="holo-parts" id="arHoloParts" aria-label="Componentes del equipo"></div>
+                    <span class="holo-caption"><b id="arHolName">Switch</b><small id="arHolType">Capa 2 · Enlace</small></span>
+                    <span class="holo-glow" aria-hidden="true"></span>
+                  </div>
+                  <div class="part-popover hidden" id="holoPopover" role="status" aria-live="polite"></div>
+                  <div class="anchor-pin" id="arAnchor" aria-hidden="true"><span>⌖</span><small>ANCLADO</small></div>
+                  <div class="ar-status" id="arStatus"><i></i> Laboratorio FIE · activa la cámara o usa el simulador 3D</div>
+                </div>
+                <div class="ar-hud">
+                  <span class="hud-chip" id="cameraState">Sin cámara</span>
+                  <span class="hud-chip" id="cameraFacing">Trasera</span>
+                  <span class="hud-chip subtle" id="cameraRes">—</span>
+                  <span class="hud-chip subtle">Laboratorio FIE</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <button class="btn primary" id="arStart" type="button">📷 Activar cámara</button>
+                <button class="btn ghost" id="arSwitchCam" type="button">↔ Cambiar cámara</button>
+                <button class="btn ghost" id="arStop" type="button" disabled>■ Detener</button>
+                <button class="btn ghost" id="arCapture" type="button">◉ Captura</button>
+                <button class="btn ghost" id="arAnchorBtn" type="button">⌖ Anclar equipo</button>
+                <button class="btn ghost active" id="arPartsBtn" type="button" aria-pressed="true">🔍 Componentes</button>
+              </div>
+              <div class="slider-row">
+                <label>Tamaño del holograma <input type="range" id="arScale" min="40" max="180" value="100"></label>
+                <label>Rotación <input type="range" id="arRotate" min="-25" max="25" value="0"></label>
+                <label>Transparencia <input type="range" id="arOpacity" min="45" max="100" value="92"></label>
+              </div>
+              <div class="help-callout" id="cameraHelp">
+                <b>📱 Permisos de cámara</b>
+                <p>La cámara solo funciona en <strong>https://</strong> o <strong>localhost</strong>. Si abres el archivo con doble clic, usa el simulador 3D. En iPhone, acepta el permiso al pulsar “Activar cámara”.</p>
+                <div class="help-actions">
+                  <button class="mini-btn" type="button" id="arHelpBtn">Ver solución paso a paso</button>
+                  <button class="mini-btn" type="button" id="arRetryBtn">Reintentar permiso</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ar-panel" id="arSimPanel">
+              <div class="sim-stage" id="simStage">
+                <div class="sim-lab" aria-hidden="true">
+                  <div class="sim-lab-wall">
+                    <span class="sim-lab-board"><b>LABORATORIO DE REDES · FIE</b><i></i></span>
+                    <span class="sim-lab-window"></span>
+                    <span class="sim-lab-shelf"></span>
+                  </div>
+                  <div class="sim-lab-rack rack-a"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="sim-lab-rack rack-b"><i></i><i></i><i></i><i></i></div>
+                  <div class="sim-lab-floor"></div>
+                </div>
+                <svg class="sim-grid" id="simGrid" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+                <div class="sim-devices" id="simDevices"></div>
+                <div class="sim-popover hidden" id="simPopover" role="status" aria-live="polite"></div>
+                <div class="sim-marker hidden" id="simMarker"><span>⌖</span><small>MARCADOR ANCLADO</small></div>
+                <div class="sim-empty" id="simEmpty"><span>🧊</span><b>Laboratorio virtual listo</b><small>Elige un equipo y pulsa la superficie para colocarlo.</small></div>
+                <div class="sim-ping hidden" id="simPingResult"></div>
+                <div class="sim-hud"><span>🖱 Arrastra para rotar</span><span>＋ Rueda / pinza para zoom</span><span>📱 Toca para colocar</span><span>👆 Toca un equipo para ver su función</span></div>
+                <div class="sim-compass" aria-hidden="true"><span id="simAngle">0°</span><i></i></div>
+              </div>
+              <div class="sim-toolbar">
+                <div class="sim-palette" id="simPalette" aria-label="Equipos para colocar"></div>
+                <div class="sim-actions">
+                  <button class="mini-btn" type="button" id="simZoomOut" aria-label="Alejar">−</button>
+                  <button class="mini-btn" type="button" id="simZoomIn" aria-label="Acercar">＋</button>
+                  <button class="mini-btn" type="button" id="simConnectBtn" aria-pressed="false">🔗 Conectar</button>
+                  <button class="mini-btn" type="button" id="simPingBtn">📡 Ping</button>
+                  <button class="mini-btn" type="button" id="simAnchorBtn">⌖ Anclar marcador</button>
+                  <button class="mini-btn" type="button" id="simReset">↺ Reiniciar escena</button>
+                </div>
+              </div>
+              <div class="sim-hint"><b id="simConnectHint">Arrastra los equipos para reorganizar la red.</b> <span id="simNetStatus"></span> <span class="sim-hint-tip">Toca un equipo para ver su nombre y función.</span></div>
+            </div>
+
+            <div class="ar-bottom">
+              <div class="panel mission-panel" id="arMission"></div>
+              <div class="panel diagnostic-panel" id="arChallenge"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ VR ============================ -->
+      <section class="page" id="page-vr">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">MÓDULO INMERSIVO · MUSEO VIRTUAL FIE</span>
+            <h1>Museo Virtual FIE · laboratorio Cisco</h1>
+            <p>Recorre el edificio real de la FIE ESPOCH con Mateo, nuestro guía. Entra al museo, visita el laboratorio Cisco con fotografías reales de cada equipo, identifica su nombre y función, y sigue el paquete de datos por la red. Arrastra para mirar, usa WASD/flechas, zoom, giroscopio y pantalla completa.</p>
+          </div>
+          <div class="heading-stat"><strong id="vrFlowStat">0</strong><span>paquetes guiados</span></div>
+        </div>
+
+        <div class="vr-toolbar">
+          <div class="scene-tabs" id="vrScenes" role="tablist" aria-label="Escenarios del Museo Virtual FIE"></div>
+          <div class="vr-tools">
+            <button class="mini-btn" type="button" id="vrGyro">🧭 Giroscopio</button>
+            <button class="mini-btn" type="button" id="vrFullscreen">⛶ Pantalla completa</button>
+            <button class="mini-btn" type="button" id="vrNarrate">🔈 Guía de voz</button>
+          </div>
+        </div>
+
+        <div class="vr-workspace">
+          <div class="vr-panel">
+            <div class="vr-viewport" id="vrViewport" tabindex="0" aria-label="Escena interactiva del Museo Virtual FIE. Usa arrastre o teclas WASD.">
+              <div class="vr-world" id="vrWorld">
+                <div class="vr-scene" id="vrScene"></div>
+                <div class="vr-world-shade" aria-hidden="true"></div>
+                <svg class="vr-flow-svg" id="vrFlowSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="vr-hotspots" id="vrHotspots"></div>
+                <div class="vr-packet hidden" id="vrPacket" aria-hidden="true"></div>
+                <div class="vr-door" id="vrDoor" aria-hidden="true">
+                  <i class="door-left"></i><i class="door-right"></i>
+                  <span id="vrDoorText">Entrando al museo…</span>
+                </div>
+              </div>
+              <div class="vr-top-hud">
+                <span class="hud-chip" id="vrSceneName">Fachada FIE ESPOCH</span>
+                <span class="hud-chip subtle" id="vrSceneCredit">FIE ESPOCH</span>
+                <span class="hud-chip subtle" id="vrPoiHud">0/0 puntos</span>
+              </div>
+              <div class="vr-reticle" aria-hidden="true"><span></span></div>
+              <div class="vr-bottom-hud">
+                <span id="vrHint">Arrastra para mirar · WASD / flechas · rueda para zoom</span>
+                <span class="hud-chip subtle" id="vrCoords">0° · 100%</span>
+              </div>
+            </div>
+
+            <div class="vr-guide" id="vrGuide">
+              <div class="guide-avatar" aria-hidden="true"><img src="assets/img/guia-mateo.svg" alt=""></div>
+              <div class="guide-copy">
+                <span class="guide-name">MATEO · GUÍA DEL MUSEO FIE</span>
+                <p id="vrGuideText">¡Hola! Soy Mateo, tu guía. Este es el edificio real de la FIE ESPOCH. Explora la fachada y pulsa «Entrar al museo» para comenzar el recorrido.</p>
+              </div>
+              <button class="btn primary small" type="button" id="vrPrimary">Entrar al museo →</button>
+            </div>
+
+            <div class="vr-controls">
+              <button class="mini-btn" type="button" id="vrLeft" aria-label="Mirar a la izquierda">←</button>
+              <button class="mini-btn" type="button" id="vrRight" aria-label="Mirar a la derecha">→</button>
+              <label class="zoom-label">Zoom <input type="range" id="vrZoom" min="100" max="220" value="100"></label>
+              <button class="btn ghost small" type="button" id="vrFlowGo">⚡ Seguir paquete</button>
+              <button class="mini-btn" type="button" id="vrReset">↺ Centrar vista</button>
+            </div>
+            <div class="flow-bar" id="vrFlowBar"></div>
+          </div>
+
+          <aside class="vr-side">
+            <div class="panel inspector" id="vrInspector"></div>
+            <div class="panel mission-panel" id="vrMission"></div>
+            <div class="panel">
+              <div class="panel-title"><span>Puntos de interés</span><small id="vrPoiCount">0/0</small></div>
+              <div class="poi-list" id="vrPoiList"></div>
+            </div>
+            <div class="vr-help">
+              <b>🕶️ Museo virtual sin gafas</b>
+              <p>Recorre la fachada real, el vestíbulo y el laboratorio Cisco como escenas inmersivas. En el celular pulsa <strong>Giroscopio</strong> y mueve el dispositivo; en PC usa el mouse, las teclas o la rueda para el zoom.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================ GAMIFICACIÓN ============================ -->
+      <section class="page" id="page-game">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">ZONA GAMIFICADA</span>
+            <h1>XP, niveles, racha y misiones</h1>
+            <p>Cada lección, video, inspección, colocación AR y recorrido RV suma experiencia. Completa misiones para desbloquear insignias y subir de nivel.</p>
+          </div>
+          <div class="heading-stat"><strong data-bind="level">1</strong><span><span data-bind="levelName">Explorador</span></span></div>
+        </div>
+        <div id="gameRoot"></div>
+      </section>
+
+      <!-- ============================ PERFIL ============================ -->
+      <section class="page" id="page-profile">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">TU ESPACIO</span>
+            <h1>Mi perfil de aprendizaje</h1>
+            <p>Tu progreso se guarda en este navegador. Puedes editar tu nombre, exportar el avance o reiniciarlo sin afectar los archivos del proyecto.</p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-hero">
+            <div class="profile-avatar" data-bind="avatarInitial">N</div>
+            <div class="profile-id">
+              <span class="pill">ESTUDIANTE V2</span>
+              <h2 id="profileName">Estudiante NetQuest</h2>
+              <p id="profileLevel">Nivel 1 · Explorador de redes</p>
+              <div class="bar"><i data-bind="levelPct"></i></div>
+              <small data-bind="toNext"></small>
+            </div>
+            <button class="btn ghost" id="editName" type="button">✎ Editar nombre</button>
+          </div>
+
+          <div class="profile-stats">
+            <div class="profile-stat"><small>XP total</small><strong data-bind="xp">0</strong><span>✦</span></div>
+            <div class="profile-stat"><small>Lecciones</small><strong data-bind="lessonsDone">0/4</strong><span>▤</span></div>
+            <div class="profile-stat"><small>Mejor quiz</small><strong data-bind="quizBest">—</strong><span>✓</span></div>
+            <div class="profile-stat"><small>Insignias</small><strong data-bind="badgesCount">0</strong><span>🏅</span></div>
+          </div>
+
+          <div class="panel account-panel" id="accountPanel">
+            <div class="panel-title"><span>Cuenta y sincronización</span><small id="accountStatus">Modo local</small></div>
+            <div class="account-row">
+              <div class="account-avatar" id="accountAvatar" aria-hidden="true">?</div>
+              <div class="account-copy">
+                <b id="accountName">Invitado</b>
+                <small id="accountEmail">Tu progreso se guarda en este dispositivo.</small>
+              </div>
+              <div class="account-actions">
+                <button class="btn primary small" id="accountLoginBtn" type="button">Iniciar sesión</button>
+                <button class="btn ghost small hidden" id="accountLogoutBtn" type="button">Cerrar sesión</button>
+                <button class="mini-btn hidden" id="accountSyncBtn" type="button">Sincronizar</button>
+              </div>
+            </div>
+            <p class="muted small account-hint" id="accountHint">Inicia sesión para guardar tu avance en la nube y continuar en otro dispositivo.</p>
+          </div>
+
+          <div class="profile-grid">
+            <div class="panel">
+              <div class="panel-title"><span>Insignias</span><small id="profileBadgeMeta">0/9 desbloqueadas</small></div>
+              <div class="badge-grid" id="profileBadges"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>Avance por módulo</span><small>Lecciones y video</small></div>
+              <div class="profile-progress" id="profileProgress"></div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="panel">
+              <div class="panel-title"><span>Ajustes</span><small>Se guardan localmente</small></div>
+              <div class="settings-list">
+                <div class="setting-row"><span><b>Sonidos y voz</b><small>Reproducción inmediata al hacer clic</small></span><button class="toggle-btn" id="profileAudio" type="button">Activado</button></div>
+                <div class="setting-row"><span><b>Tema visual</b><small>Oscuro inmersivo o claro de lectura</small></span><button class="toggle-btn" id="profileTheme" type="button">Oscuro</button></div>
+                <div class="setting-row"><span><b>Exportar progreso</b><small>Descarga un JSON con tu avance</small></span><button class="mini-btn" id="exportProgress" type="button">Descargar</button></div>
+                <div class="setting-row"><span><b>Importar progreso</b><small>Restaura un JSON exportado</small></span><label class="mini-btn file-btn">Elegir archivo<input type="file" id="importProgress" accept="application/json"></label></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>Zona de mantenimiento</span><small>Sin afectar archivos</small></div>
+              <p class="muted small">Restablecer borra XP, lecciones, insignias y misiones de este navegador. Las imágenes, videos y fichas del proyecto no se modifican.</p>
+              <button class="btn danger" id="resetProgress" type="button">Restablecer mi progreso</button>
+              <div class="profile-note">💾 Clave local: <code>netquest_v2_state</code></div>
+            </div>
+          </div>
+
+          <div class="panel credits-inline">
+            <div class="panel-title"><span>Créditos fotográficos</span><small>assets/creditos_imagenes.json</small></div>
+            <ul class="credits-list" id="creditsListProfile"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="section-head"><div><span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span><h2>Explora la plataforma</h2></div><span class="muted">Elige una experiencia para continuar</span></div>
-  <div class="feature-grid">
-    <button class="feature" data-page="lessons"><span class="feature-icon blue">▤</span><strong>Lecciones multimedia</strong><p>Aprende el modelo OSI y los fundamentos de redes.</p><span class="feature-link">Explorar lecciones →</span></button>
-    <button class="feature" data-page="ar"><span class="feature-icon green">◎</span><strong>Realidad aumentada</strong><p>Consulta fichas interactivas de dispositivos de red.</p><span class="feature-link">Abrir experiencia →</span></button>
-    <button class="feature" data-page="vr"><span class="feature-icon purple">▣</span><strong>Realidad virtual</strong><p>Resuelve retos en un centro de datos simulado.</p><span class="feature-link">Entrar al centro →</span></button>
-    <button class="feature" data-page="profile"><span class="feature-icon orange">♙</span><strong>Perfil y progreso</strong><p>Consulta tus puntos, nivel, insignias y avance.</p><span class="feature-link">Ver mi perfil →</span></button>
-  </div>
-  <div class="dashboard-strip"><div><span class="stat-icon">◷</span><span><small>Lecciones completadas</small><strong id="homeLessons">0 de 4</strong></span></div><div><span class="stat-icon">✓</span><span><small>Última puntuación</small><strong id="homeScore">Sin intentos</strong></span></div><div><span class="stat-icon">★</span><span><small>Puntos acumulados</small><strong id="homePoints">0 puntos</strong></span></div></div>
-</section>
-<section class="page" id="page-lessons">
-  <div class="page-heading"><span class="eyebrow">MÓDULO 01</span><h1>Lecciones multimedia</h1><p>Selecciona un tema para estudiar. Marca cada lección como completada para actualizar tu progreso.</p></div>
-  <div class="lesson-workspace"><div class="lesson-list" id="lessonList"></div><article class="lesson-view"><div class="lesson-top"><span class="pill">CONTENIDO EDUCATIVO</span><span id="lessonCount">Lección 1 de 4</span></div><h2 id="lessonTitle">Introducción a las redes</h2><p id="lessonIntro"></p><div id="lessonBody" class="lesson-body"></div><div class="lesson-actions"><button class="btn outline" id="prevLesson">← Anterior</button><button class="btn primary" id="completeLesson">Marcar como completada ✓</button><button class="btn outline" id="nextLesson">Siguiente →</button></div></article></div>
-</section>
-<section class="page" id="page-quiz">
-  <div class="page-heading"><span class="eyebrow">MÓDULO 02</span><h1>Quiz de redes</h1><p>Comprueba lo aprendido. El cuestionario contiene 10 preguntas con retroalimentación inmediata.</p></div>
-  <div class="quiz-wrap" id="quizWrap"><div class="quiz-progress"><span id="quizProgressText">Pregunta 1 de 10</span><span id="quizProgressPct">10%</span></div><div class="progress-track"><span id="quizProgressBar"></span></div><div class="quiz-card"><span class="pill">EVALUACIÓN</span><h2 id="questionText"></h2><div id="answerOptions" class="answer-options"></div><div id="answerFeedback" class="answer-feedback" aria-live="polite"></div><div class="quiz-footer"><span id="quizPoints">Puntos posibles: 100</span><button class="btn primary" id="submitAnswer">Comprobar respuesta</button><button class="btn primary hidden" id="nextQuestion">Siguiente pregunta →</button></div></div></div>
-  <div class="quiz-result hidden" id="quizResult"><div class="result-medal">★</div><span class="eyebrow">EVALUACIÓN FINALIZADA</span><h2 id="resultTitle">¡Buen trabajo!</h2><p id="resultMessage"></p><div class="result-score"><strong id="resultScore">0/100</strong><span>puntos obtenidos</span></div><button class="btn primary" id="retryQuiz">Volver a intentarlo</button> <button class="btn outline" data-page="lessons">Repasar lecciones</button></div>
-</section>
-<section class="page" id="page-ar">
-  <div class="page-heading"><span class="eyebrow">MÓDULO 03</span><h1>Laboratorio de realidad aumentada</h1><p>Selecciona un dispositivo para visualizar su ficha y un modelo ilustrativo. Puedes activar la cámara para explorar el espacio real.</p></div>
-  <div class="ar-layout"><div class="device-picker"><h3>Dispositivos de red</h3><p class="muted">Selecciona un equipo</p><div id="deviceButtons"></div><div class="camera-controls"><button class="btn primary" id="startCamera">Activar cámara</button><button class="btn outline" id="stopCamera">Detener cámara</button><p class="muted">La cámara requiere permiso del navegador y normalmente HTTPS o localhost.</p></div></div>
-  <div class="ar-preview"><div class="preview-head"><span><i class="live-dot"></i> VISTA DE EXPLORACIÓN</span><span id="cameraState">Modo de demostración</span></div><div class="camera-stage"><video id="cameraVideo" autoplay muted playsinline></video><div class="camera-overlay" id="cameraOverlay"><div class="scan-corner c1"></div><div class="scan-corner c2"></div><div class="scan-corner c3"></div><div class="scan-corner c4"></div><div class="device-model" id="deviceModel"><div class="model-top"></div><div class="model-front"><span class="leds">● ● ● ● ● ●</span><b>NETQUEST</b></div><div class="model-side"></div></div><div class="scan-hint">Vista de dispositivo 3D ilustrativa</div></div></div><div class="device-detail"><div><span class="pill" id="deviceType">CAPA 2 · ENLACE</span><h2 id="deviceName">Switch</h2><p id="deviceDescription"></p></div><div class="detail-facts"><span><small>Función</small><b id="deviceFunction"></b></span><span><small>Ejemplo de uso</small><b id="deviceUse"></b></span></div></div></div></div>
-</section>
-<section class="page" id="page-vr">
-  <div class="page-heading"><span class="eyebrow">MÓDULO 04</span><h1>Centro de datos virtual</h1><p>Explora una simulación interactiva y completa los retos de cableado, direccionamiento IP y diagnóstico.</p></div>
-  <div class="vr-workspace"><div class="datacenter" id="datacenter"><div class="dc-label">CENTRO DE DATOS · SIMULACIÓN 3D</div><div class="dc-floor"></div><div class="server-rack rack1"><span>SERVER 01</span><i></i><i></i><i></i><i></i><i></i></div><div class="server-rack rack2"><span>SERVER 02</span><i></i><i></i><i></i><i></i><i></i></div><div class="server-rack rack3"><span>NETWORK</span><i></i><i></i><i></i><i></i><i></i></div><svg class="cables" viewBox="0 0 600 240" preserveAspectRatio="none"><path d="M90 160 C150 90 220 210 300 120 S420 170 520 100" fill="none" stroke="#20d8ff" stroke-width="3" stroke-dasharray="7 5"/></svg><div class="dc-controls"><button id="rotateRoom">⟳ Girar vista</button><button id="lightsRoom">☼ Cambiar iluminación</button></div></div><div class="challenge-side"><span class="pill">MISIÓN GUIADA</span><h2>Retos de redes</h2><p class="muted">Completa cada tarea para finalizar la misión.</p><div class="challenge-item active" data-challenge="0"><b>1</b><div><strong>Conexión de cables</strong><small>Selecciona el puerto correcto del rack.</small></div><span class="challenge-state">○</span></div><div class="challenge-item" data-challenge="1"><b>2</b><div><strong>Direcciones IP</strong><small>Configura una IP válida para el servidor.</small></div><span class="challenge-state">○</span></div><div class="challenge-item" data-challenge="2"><b>3</b><div><strong>Detectar una falla</strong><small>Identifica el equipo desconectado.</small></div><span class="challenge-state">○</span></div><div id="challengeTask" class="challenge-task"></div><div id="challengeFeedback" class="answer-feedback"></div><button class="btn primary full" id="checkChallenge">Comprobar reto</button><button class="btn outline full hidden" id="nextChallenge">Siguiente reto →</button><div class="mission-progress"><span id="missionProgress"></span></div><small id="missionCount">0 de 3 retos completados</small></div></div>
-</section>
-<section class="page" id="page-profile">
-  <div class="page-heading"><span class="eyebrow">TU ESPACIO PERSONAL</span><h1>Mi perfil</h1><p>Tu avance se conserva en este navegador mediante almacenamiento local.</p></div>
-  <div class="profile-layout"><div class="profile-hero"><div class="avatar">👩‍💻</div><div><span class="pill">ESTUDIANTE</span><h2 id="profileName">Estudiante NetQuest</h2><p id="profileLevel">Nivel 1 · Explorador de redes</p></div><button class="btn outline" id="editName">Editar nombre</button></div><div class="profile-stats"><div class="profile-stat"><small>Puntos acumulados</small><strong id="profilePoints">0</strong><span>★</span></div><div class="profile-stat"><small>Lecciones completadas</small><strong id="profileLessons">0/4</strong><span>▤</span></div><div class="profile-stat"><small>Mejor quiz</small><strong id="profileBest">—</strong><span>✓</span></div></div><div class="profile-panels"><article class="panel"><h3>Mis insignias</h3><div class="badge-grid" id="badgeGrid"></div></article><article class="panel"><h3>Progreso de aprendizaje</h3><div id="profileProgress"></div></article></div><button class="btn outline" id="resetProgress">Restablecer progreso</button></div>
-</section>
-</main>
-</div>
-<footer class="footer"><div class="footer-brand">⌘ <strong>NetQuest <span>VR/AR</span></strong></div><p>Aprender redes es una aventura. <span>La tecnología al servicio de tu aprendizaje.</span></p><small>Prototipo educativo interactivo · 2026</small></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
-</body></html>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark mini" aria-hidden="true">⌘</span><div><strong>NetQuest <em>V2</em></strong><small>Aprender redes es una aventura.</small></div></div>
+    <div class="footer-links">
+      <button type="button" data-page="lessons">Lecciones</button>
+      <button type="button" data-page="ar">RA</button>
+      <button type="button" data-page="vr">Museo Virtual</button>
+      <button type="button" data-page="game">Gamificación</button>
+      <button type="button" id="helpBtnFooter">Ayuda</button>
+    </div>
+    <small>Prototipo educativo interactivo · 2026 · Assets reales de Wikimedia Commons y FIE ESPOCH</small>
+  </footer>
+
+  <dialog class="modal" id="appModal" aria-label="Ventana de información">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal auth-modal" id="authModal" aria-labelledby="authTitle">
+    <div class="modal-card auth-card">
+      <button class="modal-close" id="authClose" type="button" aria-label="Cerrar">×</button>
+
+      <div class="auth-head">
+        <span class="brand-mark auth-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img"><path d="M8 32V12l14 10 14-10v20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12" r="3" fill="currentColor"/><circle cx="36" cy="12" r="3" fill="currentColor"/><circle cx="22" cy="22" r="2.4" fill="currentColor"/><circle cx="8" cy="32" r="3" fill="currentColor"/><circle cx="36" cy="32" r="3" fill="currentColor"/></svg>
+        </span>
+        <span class="eyebrow">TU CUENTA NETQUEST</span>
+        <h2 id="authTitle">Inicia sesión</h2>
+        <p id="authSubtitle">Sincroniza tu XP, lecciones e insignias en todos tus dispositivos.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+        <button class="auth-tab active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Iniciar sesión</button>
+        <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <button class="auth-guest auth-guest-top" id="guestBtn" type="button">Continuar como invitado</button>
+
+      <div class="auth-message hidden" id="authMessage" role="alert"></div>
+
+      <div class="auth-config-note hidden" id="authConfigNote">
+        <b>Firebase no está configurado.</b>
+        <span>Abre <code>js/firebase-config.js</code>, pega los datos de tu proyecto y recarga. Mientras tanto puedes usar el modo invitado.</span>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <label class="auth-field"><span>Correo electrónico</span><input id="loginEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+        <label class="auth-field"><span>Contraseña</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="6"></label>
+        <div class="auth-row">
+          <label class="auth-check"><input id="loginRemember" type="checkbox" checked><span>Recordarme</span></label>
+          <button class="auth-link" id="forgotBtn" type="button">¿Olvidaste tu contraseña?</button>
+        </div>
+        <button class="btn primary auth-submit" id="loginSubmit" type="submit">Entrar a NetQuest</button>
+      </form>
+
+      <form class="auth-form hidden" id="registerForm" novalidate>
+        <label class="auth-field"><span>Nombre visible</span><input id="registerName" type="text" autocomplete="nickname" maxlength="40" placeholder="Tu nombre" required></label>
+        <label class="auth-field"><span>Correo electrónico</span><input id="registerEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+        <div class="auth-grid-2">
+          <label class="auth-field"><span>Contraseña</span><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6" required minlength="6"></label>
+          <label class="auth-field"><span>Confirmar</span><input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Repite" required minlength="6"></label>
+        </div>
+        <button class="btn primary auth-submit" id="registerSubmit" type="submit">Crear mi cuenta</button>
+      </form>
+
+      <div class="auth-or"><span>o continúa con</span></div>
+      <button class="btn auth-google" id="googleBtn" type="button"><span class="auth-google-g">G</span> Google</button>
+      <p class="auth-legal">Tu progreso local se conserva. Si ya tenías avance, se combinará con el de tu cuenta.</p>
+    </div>
+  </dialog>
+
+  <div class="toast-layer" id="toastLayer" aria-live="polite"></div>
+
+  <script src="js/firebase-config.js?v=2.6"></script>
+  <script src="js/data.js?v=2.6"></script>
+  <script src="js/core.js?v=2.6"></script>
+  <script src="js/audio.js?v=2.6"></script>
+  <script src="js/media.js?v=2.6"></script>
+  <script src="js/laboratorio-ra.js?v=2.6"></script>
+  <script src="js/vr-gamificacion.js?v=2.6"></script>
+  <script src="js/game.js?v=2.6"></script>
+  <script src="js/quiz.js?v=2.6"></script>
+  <script src="js/auth.js?v=2.6"></script>
+  <script src="js/app.js?v=2.6"></script>
+</body>
+</html>

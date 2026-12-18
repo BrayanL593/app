@@ -1,0 +1,102 @@
+[
+ {
+  "file": "hero-datacenter.jpg",
+  "use": "inicio",
+  "title": "File:CyrusOne Carrollton - Interior.jpg",
+  "artist": "CyrusOne Inc.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CyrusOne_Carrollton_-_Interior.jpg",
+  "size": "1100x619"
+ },
+ {
+  "file": "router.jpg",
+  "use": "router",
+  "title": "File:Cisco 2800 series router (1).jpg",
+  "artist": "Robert",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cisco_2800_series_router_(1).jpg",
+  "size": "900x675"
+ },
+ {
+  "file": "switch.jpg",
+  "use": "switch",
+  "title": "File:AMDExtravaLANzaToronto9.jpg",
+  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:AMDExtravaLANzaToronto9.jpg",
+  "size": "900x596"
+ },
+ {
+  "file": "firewall.jpg",
+  "use": "firewall",
+  "title": "File:Cisco ASA 5510.jpg",
+  "artist": "ShakataGaNai",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cisco_ASA_5510.jpg",
+  "size": "900x597"
+ },
+ {
+  "file": "server.jpg",
+  "use": "server",
+  "title": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg",
+  "artist": "NOIRLab/NSF/AURA/T. Slovinský",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0402-CC).jpg",
+  "size": "900x600"
+ },
+ {
+  "file": "accesspoint.jpg",
+  "use": "ap",
+  "title": "File:TP-Link outdoor Wi-Fi access point 20140703.jpg",
+  "artist": "Alhmodeus",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TP-Link_outdoor_Wi-Fi_access_point_20140703.jpg",
+  "size": "900x1125"
+ },
+ {
+  "file": "datacenter.jpg",
+  "use": "rv",
+  "title": "File:Cern datacenter.jpg",
+  "artist": "Hugovanmeijeren",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+  "size": "900x600"
+ },
+ {
+  "file": "patchpanel.jpg",
+  "use": "cabling",
+  "title": "File:Cable closet bh.jpg",
+  "artist": "?",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cable_closet_bh.jpg",
+  "size": "900x668"
+ },
+ {
+  "file": "rj45.jpg",
+  "use": "ip",
+  "title": "File:Patch cable with RJ45 connector.jpg",
+  "artist": "www.heimnetzwerke.net",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patch_cable_with_RJ45_connector.jpg",
+  "size": "900x1200"
+ },
+ {
+  "file": "nic.jpg",
+  "use": "osi",
+  "title": "File:Computer network card resting on a textured black surface with clear connections visible for integration and functionality.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Computer_network_card_resting_on_a_textured_black_surface_with_clear_connections_visible_for_integration_and_functionality.jpg",
+  "size": "900x601"
+ },
+ {
+  "file": "museo-fachada.jpg",
+  "use": "museo-rv",
+  "title": "Fachada FIE ESPOCH",
+  "artist": "FIE ESPOCH",
+  "license": "Sitio oficial",
+  "source": "fie.espoch.edu.ec",
+  "page": "https://fie.espoch.edu.ec/",
+  "size": "1920x1034"
+ }
+]
