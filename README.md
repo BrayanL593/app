@@ -22,24 +22,6 @@ El sitio se organiza en siete vistas que comparten un mismo estado de progreso.
 | **Zona gamificada** | Reto diario, racha de días consecutivos, ocho misiones y nueve insignias |
 | **Mi perfil** | Nivel, puntos, progreso por módulo, exportación e importación del avance |
 
-## Cómo ejecutarlo
-
-El sitio **no funciona abriendo `index.html` con doble clic**: el protocolo de archivo local impide cargar el archivo de créditos y bloquea el acceso a la cámara. Hace falta un servidor estático.
-
-```bash
-# desde la carpeta del proyecto
-python -m http.server 8000
-```
-
-Después abre `http://localhost:8000` en el navegador. En `localhost` el navegador considera el contexto como seguro, de modo que la cámara funciona sin certificado.
-
-## Requisitos
-
-- Navegador moderno con soporte de JavaScript ES6, transformaciones 3D de CSS y `localStorage`
-- Ancho de pantalla desde 380 píxeles
-- HTTPS o `localhost` si se quiere usar la cámara del Laboratorio RA; sin ella, el simulador tridimensional cubre la misma actividad
-- Conexión a internet solo para la carga inicial
-
 ## Estructura
 
 ```
